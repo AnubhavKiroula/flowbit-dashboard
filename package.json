@@ -1,0 +1,14 @@
+{
+    "name": "flowbit-assignment",
+    "private": true,
+    "workspaces": [
+      "apps/*",
+      "services/*"
+    ],
+    "scripts": {
+      "dev:web": "npm --workspace apps/web run dev",
+      "dev:api": "npm --workspace apps/api run dev",
+      "dev:vanna": "python services/vanna/main.py"
+    }
+  }
+  

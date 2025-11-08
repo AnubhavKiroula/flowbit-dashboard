@@ -1,0 +1,19 @@
+# Dependencies and build
+node_modules/
+dist/
+build/
+
+# Environment and secrets
+.env
+*.env
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE configs
+.idea/

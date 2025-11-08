@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InvoiceStatus {
+  DRAFT
+  PENDING
+  OVERDUE
+  PAID
+  CANCELLED
+}
+
+model Vendor {
+  id            Int       @id @default(autoincrement())
+  name          String    @unique
+  category      String?
+  contactEmail  String?   @map("contact_email")
+  phone         String?
+  address       String?
+  invoices      Invoice[]
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@index([name])
+  @@map("vendors")
+}
+
+model Customer {
+  id         Int       @id @default(autoincrement())
+  name       String    @unique
+  industry   String?
+  email      String?
+  phone      String?
+  invoices   Invoice[]
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  @@index([name])
+  @@map("customers")
+}
+
+model Invoice {
+  id            Int            @id @default(autoincrement())
+  invoiceNumber String         @unique @map("invoice_number")
+  vendorId      Int            @map("vendor_id")
+  customerId    Int            @map("customer_id")
+  amount        Decimal        @db.Decimal(14, 2)
+  status        InvoiceStatus
+  issueDate     DateTime       @map("issue_date")
+  dueDate       DateTime       @map("due_date")
+  category      String?
+
+  vendor        Vendor         @relation(fields: [vendorId], references: [id])
+  customer      Customer       @relation(fields: [customerId], references: [id])
+  lineItems     LineItem[]
+  payments      Payment[]
+
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  @@index([vendorId])
+  @@index([customerId])
+  @@index([issueDate])
+  @@index([dueDate])
+  @@index([status])
+  @@index([category])
+  @@map("invoices")
+}
+
+model LineItem {
+  id          Int      @id @default(autoincrement())
+  invoiceId   Int      @map("invoice_id")
+  description String
+  quantity    Int
+  unitPrice   Decimal  @db.Decimal(14, 2) @map("unit_price")
+  totalPrice  Decimal  @db.Decimal(14, 2) @map("total_price")
+
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+
+  @@index([invoiceId])
+  @@map("line_items")
+}
+
+model Payment {
+  id            Int      @id @default(autoincrement())
+  invoiceId     Int      @map("invoice_id")
+  paymentDate   DateTime @map("payment_date")
+  paymentMethod String   @map("payment_method")
+  amountPaid    Decimal  @db.Decimal(14, 2) @map("amount_paid")
+
+  invoice       Invoice  @relation(fields: [invoiceId], references: [id])
+
+  @@index([invoiceId])
+  @@index([paymentDate])
+  @@map("payments")
+}

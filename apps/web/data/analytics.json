@@ -1,0 +1,333 @@
+[
+  {
+    "_id": "19f79fd4-382e-4e00-9782-dab154fa6fec",
+    "name": "Gutschrift-Nr.-1234 (1).pdf",
+    "filePath": "https://flowbitprod.blob.core.windows.net/flowbitprod/19f79fd4-382e-4e00-9782-dab154fa6fec-Gutschrift-Nr.-1234%20(1).pdf",
+    "fileSize": 2339,
+    "fileType": "application/pdf",
+    "status": "processed",
+    "createdAt": "2025-11-04T12:52:19.781Z",
+    "extractedData": {
+      "llmData": {
+        "invoice": {
+          "value": {
+            "invoiceId": {
+              "value": "1234"
+            },
+            "invoiceDate": {
+              "value": "2025-11-04"
+            }
+          }
+        },
+        "vendor": {
+          "value": {
+            "vendorName": {
+              "value": "Musterfirma Müller"
+            }
+          }
+        },
+        "summary": {
+          "value": {
+            "invoiceTotal": {
+              "value": 358.79
+            }
+          }
+        },
+        "customer": {
+          "value": {
+            "customerName": {
+              "value": "Max Mustermann"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_id": "2",
+    "name": "Invoice-002.pdf",
+    "status": "processed",
+    "createdAt": "2025-11-03T10:30:00.000Z",
+    "extractedData": {
+      "llmData": {
+        "invoice": {
+          "value": {
+            "invoiceId": {
+              "value": "2001"
+            },
+            "invoiceDate": {
+              "value": "2025-11-03"
+            }
+          }
+        },
+        "vendor": {
+          "value": {
+            "vendorName": {
+              "value": "Tech Solutions GmbH"
+            }
+          }
+        },
+        "summary": {
+          "value": {
+            "invoiceTotal": {
+              "value": 1850.5
+            }
+          }
+        },
+        "customer": {
+          "value": {
+            "customerName": {
+              "value": "John Doe"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_id": "3",
+    "name": "Invoice-003.pdf",
+    "status": "processed",
+    "createdAt": "2025-11-02T14:15:00.000Z",
+    "extractedData": {
+      "llmData": {
+        "invoice": {
+          "value": {
+            "invoiceId": {
+              "value": "2002"
+            },
+            "invoiceDate": {
+              "value": "2025-11-02"
+            }
+          }
+        },
+        "vendor": {
+          "value": {
+            "vendorName": {
+              "value": "Cloud Services Ltd"
+            }
+          }
+        },
+        "summary": {
+          "value": {
+            "invoiceTotal": {
+              "value": 2500.0
+            }
+          }
+        },
+        "customer": {
+          "value": {
+            "customerName": {
+              "value": "Jane Smith"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_id": "4",
+    "name": "Invoice-004.pdf",
+    "status": "processed",
+    "createdAt": "2025-11-01T09:45:00.000Z",
+    "extractedData": {
+      "llmData": {
+        "invoice": {
+          "value": {
+            "invoiceId": {
+              "value": "2003"
+            },
+            "invoiceDate": {
+              "value": "2025-11-01"
+            }
+          }
+        },
+        "vendor": {
+          "value": {
+            "vendorName": {
+              "value": "Hardware Plus"
+            }
+          }
+        },
+        "summary": {
+          "value": {
+            "invoiceTotal": {
+              "value": 4200.75
+            }
+          }
+        },
+        "customer": {
+          "value": {
+            "customerName": {
+              "value": "Robert Johnson"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_id": "5",
+    "name": "Invoice-005.pdf",
+    "status": "processed",
+    "createdAt": "2025-10-31T11:20:00.000Z",
+    "extractedData": {
+      "llmData": {
+        "invoice": {
+          "value": {
+            "invoiceId": {
+              "value": "2004"
+            },
+            "invoiceDate": {
+              "value": "2025-10-31"
+            }
+          }
+        },
+        "vendor": {
+          "value": {
+            "vendorName": {
+              "value": "Software Solutions Inc"
+            }
+          }
+        },
+        "summary": {
+          "value": {
+            "invoiceTotal": {
+              "value": 3500.0
+            }
+          }
+        },
+        "customer": {
+          "value": {
+            "customerName": {
+              "value": "Emily Davis"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_id": "6",
+    "name": "Invoice-006.pdf",
+    "status": "processed",
+    "createdAt": "2025-10-30T16:00:00.000Z",
+    "extractedData": {
+      "llmData": {
+        "invoice": {
+          "value": {
+            "invoiceId": {
+              "value": "2005"
+            },
+            "invoiceDate": {
+              "value": "2025-10-30"
+            }
+          }
+        },
+        "vendor": {
+          "value": {
+            "vendorName": {
+              "value": "Office Supplies Co"
+            }
+          }
+        },
+        "summary": {
+          "value": {
+            "invoiceTotal": {
+              "value": 950.25
+            }
+          }
+        },
+        "customer": {
+          "value": {
+            "customerName": {
+              "value": "Michael Wilson"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_id": "7",
+    "name": "Invoice-007.pdf",
+    "status": "processed",
+    "createdAt": "2025-10-29T13:30:00.000Z",
+    "extractedData": {
+      "llmData": {
+        "invoice": {
+          "value": {
+            "invoiceId": {
+              "value": "2006"
+            },
+            "invoiceDate": {
+              "value": "2025-10-29"
+            }
+          }
+        },
+        "vendor": {
+          "value": {
+            "vendorName": {
+              "value": "Digital Marketing Agency"
+            }
+          }
+        },
+        "summary": {
+          "value": {
+            "invoiceTotal": {
+              "value": 1500.0
+            }
+          }
+        },
+        "customer": {
+          "value": {
+            "customerName": {
+              "value": "Sarah Brown"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_id": "8",
+    "name": "Invoice-008.pdf",
+    "status": "processed",
+    "createdAt": "2025-10-28T10:00:00.000Z",
+    "extractedData": {
+      "llmData": {
+        "invoice": {
+          "value": {
+            "invoiceId": {
+              "value": "2007"
+            },
+            "invoiceDate": {
+              "value": "2025-10-28"
+            }
+          }
+        },
+        "vendor": {
+          "value": {
+            "vendorName": {
+              "value": "Acme Corporation"
+            }
+          }
+        },
+        "summary": {
+          "value": {
+            "invoiceTotal": {
+              "value": 2100.5
+            }
+          }
+        },
+        "customer": {
+          "value": {
+            "customerName": {
+              "value": "David Miller"
+            }
+          }
+        }
+      }
+    }
+  }
+]

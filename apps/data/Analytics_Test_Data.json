@@ -1,0 +1,58 @@
+{
+  "vendors": [
+    { "name": "Acme Supplies", "category": "Office", "contact_email": "sales@acme.com", "phone": "+1-202-555-0100", "address": "1 Acme Way" },
+    { "name": "CloudInfra LLC", "category": "Cloud", "contact_email": "billing@cloudinfra.io", "phone": "+1-202-555-0199", "address": "22 Cloud St" }
+  ],
+  "customers": [
+    { "name": "Flowbit Inc", "industry": "Software", "email": "ops@flowbit.ai", "phone": "+1-202-555-0193" },
+    { "name": "Vision Labs", "industry": "AI Research", "email": "finance@visionlabs.org", "phone": "+1-202-555-0123" }
+  ],
+  "invoices": [
+    {
+      "invoice_number": "INV-1001",
+      "vendor_name": "Acme Supplies",
+      "customer_name": "Flowbit Inc",
+      "amount": 1299.50,
+      "status": "PAID",
+      "issue_date": "2025-07-05",
+      "due_date": "2025-07-20",
+      "category": "Office",
+      "line_items": [
+        { "description": "Ergonomic Chairs", "quantity": 5, "unit_price": 199.90, "total_price": 999.50 },
+        { "description": "Desk Lamps", "quantity": 5, "unit_price": 60.00, "total_price": 300.00 }
+      ],
+      "payments": [
+        { "payment_date": "2025-07-15", "payment_method": "ACH", "amount_paid": 1299.50 }
+      ]
+    },
+    {
+      "invoice_number": "INV-1002",
+      "vendor_name": "CloudInfra LLC",
+      "customer_name": "Flowbit Inc",
+      "amount": 850.00,
+      "status": "PENDING",
+      "issue_date": "2025-08-01",
+      "due_date": "2025-08-30",
+      "category": "Cloud",
+      "line_items": [
+        { "description": "Compute Instances", "quantity": 1, "unit_price": 600.00, "total_price": 600.00 },
+        { "description": "Storage", "quantity": 1, "unit_price": 250.00, "total_price": 250.00 }
+      ],
+      "payments": []
+    },
+    {
+      "invoice_number": "INV-1003",
+      "vendor_name": "CloudInfra LLC",
+      "customer_name": "Vision Labs",
+      "amount": 2200.00,
+      "status": "OVERDUE",
+      "issue_date": "2025-09-02",
+      "due_date": "2025-09-25",
+      "category": "Cloud",
+      "line_items": [
+        { "description": "GPU Instances", "quantity": 1, "unit_price": 2200.00, "total_price": 2200.00 }
+      ],
+      "payments": []
+    }
+  ]
+}

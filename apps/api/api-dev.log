@@ -1,0 +1,18 @@
+
+> flowbit-api@1.0.0 dev D:\flowbit-assignment\apps\api
+> ts-node-dev --respawn --transpile-only src/index.ts
+
+[INFO] 22:48:02 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 5.9.3)
+Compilation error in D:\flowbit-assignment\apps\api\src\index.ts
+Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
+    at Object.<anonymous> (D:\flowbit-assignment\apps\api\src\index.ts:1:7)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1706:14)
+    at Module._compile (D:\flowbit-assignment\apps\api\node_modules\.pnpm\source-map-support@0.5.21\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:69:33)
+    at node:internal/modules/cjs/loader:1839:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:114:20)
+    at require.extensions.<computed> (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:71:20)
+    at Object.nodeDevHook [as .ts] (D:\flowbit-assignment\apps\api\node_modules\.pnpm\ts-node-dev@2.0.0_@types+node@22.19.0_typescript@5.9.3\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Function._load (node:internal/modules/cjs/loader:1263:12)
+[ERROR] 22:48:02 Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
