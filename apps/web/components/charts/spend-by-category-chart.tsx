@@ -1,11 +1,40 @@
 "use client"
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts"
-import { useMemo } from "react"
-import { getSpendByCategory } from "@/lib/analytics-data"
+import { useEffect, useState } from "react"
+
+interface CategoryData {
+  name: string
+  value: number
+}
 
 export function SpendByCategoryChart() {
-  const data = useMemo(() => getSpendByCategory(), [])
+  const [data, setData] = useState<CategoryData[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchCategoryData = async () => {
+      try {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/category-spend`)
+        if (!response.ok) throw new Error('Failed to fetch category spend')
+        const fetchedData = await response.json()
+        setData(fetchedData)
+      } catch (error) {
+        console.error('Error fetching category spend:', error)
+        // Fallback to mock data if fetch fails
+        setData([
+          { name: "Software", value: 40 },
+          { name: "Hardware", value: 30 },
+          { name: "Services", value: 20 },
+          { name: "Other", value: 10 },
+        ])
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchCategoryData()
+  }, [])
 
   const COLORS = [
     "hsl(var(--chart-1))",

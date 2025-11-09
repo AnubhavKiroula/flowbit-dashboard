@@ -1,11 +1,40 @@
 "use client"
 
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts"
-import { useMemo } from "react"
-import { getInvoiceTrendData } from "@/lib/analytics-data"
+import { useEffect, useState } from "react"
+
+interface TrendData {
+  month: string
+  volume: number
+  value: number
+}
 
 export function InvoiceVolumeChart() {
-  const data = useMemo(() => getInvoiceTrendData(), [])
+  const [data, setData] = useState<TrendData[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchTrendData = async () => {
+      try {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/invoice-trends`)
+        if (!response.ok) throw new Error('Failed to fetch invoice trends')
+        const fetchedData = await response.json()
+        setData(fetchedData)
+      } catch (error) {
+        console.error('Error fetching invoice trends:', error)
+        // Fallback to mock data if fetch fails
+        setData([
+          { month: "Jan", volume: 10, value: 15000 },
+          { month: "Feb", volume: 15, value: 22000 },
+          { month: "Mar", volume: 12, value: 18000 },
+        ])
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchTrendData()
+  }, [])
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {

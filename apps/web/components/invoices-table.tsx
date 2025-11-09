@@ -1,13 +1,12 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { ArrowUpDown } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { getInvoicesForTable } from "@/lib/analytics-data"
 
 interface Invoice {
   id: string
@@ -24,11 +23,36 @@ export function InvoicesTable() {
   const [sortBy, setSortBy] = useState<SortKey>("date")
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc")
   const [statusFilter, setStatusFilter] = useState("all")
+  const [invoices, setInvoices] = useState<Invoice[]>([])
+  const [loading, setLoading] = useState(true)
 
-  const mockInvoices = useMemo(() => getInvoicesForTable(), [])
+  useEffect(() => {
+    const fetchInvoices = async () => {
+      try {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/invoices`)
+        if (!response.ok) throw new Error('Failed to fetch invoices')
+        const data = await response.json()
+        setInvoices(data)
+      } catch (error) {
+        console.error('Error fetching invoices:', error)
+        // Fallback to mock data if fetch fails
+        setInvoices([
+          { id: "INV-001", vendor: "Acme Corp", date: "2024-01-15", amount: 2500, status: "Paid" },
+          { id: "INV-002", vendor: "Tech Solutions", date: "2024-01-14", amount: 1800, status: "Pending" },
+          { id: "INV-003", vendor: "Global Supplies", date: "2024-01-13", amount: 950, status: "Paid" },
+          { id: "INV-004", vendor: "Office Goods", date: "2024-01-12", amount: 3200, status: "Overdue" },
+          { id: "INV-005", vendor: "Cloud Services", date: "2024-01-11", amount: 5000, status: "Paid" },
+        ])
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchInvoices()
+  }, [])
 
   const filteredAndSortedInvoices = useMemo(() => {
-    const filtered = mockInvoices.filter((invoice) => {
+    const filtered = invoices.filter((invoice) => {
       const matchesSearch =
         invoice.vendor.toLowerCase().includes(searchTerm.toLowerCase()) ||
         invoice.id.toLowerCase().includes(searchTerm.toLowerCase())
@@ -55,7 +79,7 @@ export function InvoicesTable() {
     })
 
     return filtered
-  }, [searchTerm, sortBy, sortOrder, statusFilter, mockInvoices])
+  }, [searchTerm, sortBy, sortOrder, statusFilter, invoices])
 
   const toggleSort = (key: SortKey) => {
     if (sortBy === key) {

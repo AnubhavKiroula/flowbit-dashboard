@@ -1,11 +1,39 @@
 "use client"
 
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
-import { useMemo } from "react"
-import { getVendorSpend } from "@/lib/analytics-data"
+import { useEffect, useState } from "react"
+
+interface VendorData {
+  vendor: string
+  spend: number
+}
 
 export function SpendByVendorChart() {
-  const data = useMemo(() => getVendorSpend(), [])
+  const [data, setData] = useState<VendorData[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchVendorData = async () => {
+      try {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/vendors/top10`)
+        if (!response.ok) throw new Error('Failed to fetch vendor spend')
+        const fetchedData = await response.json()
+        setData(fetchedData)
+      } catch (error) {
+        console.error('Error fetching vendor spend:', error)
+        // Fallback to mock data if fetch fails
+        setData([
+          { vendor: "Acme Corp", spend: 15000 },
+          { vendor: "Tech Solutions", spend: 12000 },
+          { vendor: "Global Supplies", spend: 10000 },
+        ])
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchVendorData()
+  }, [])
 
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
