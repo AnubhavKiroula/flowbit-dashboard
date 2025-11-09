@@ -88,9 +88,31 @@ Option A (dbdiagram.io): paste `schema.prisma` into https://dbdiagram.io/d with 
 
 Option B (generator): add prisma-erd-generator to schema and `npm i -D prisma-erd-generator`, then `npx prisma generate` to output PNG.
 
-## Deployment
-- Frontend (apps/web) + API (apps/api) on Vercel: deploy API as separate project or via monorepo. Configure build command `npm run build` and start `npm start`. Provide DATABASE_URL and VANNA_API_BASE_URL envs.
-- Vanna service on Render/Railway/Docker: start command `uvicorn main:app --host 0.0.0.0 --port $PORT` and set DATABASE_URL, GROQ_API_KEY.
+## Live Demo Links
+- **Frontend Dashboard**: https://flowbit-dashboard-web.vercel.app
+- **Backend API**: https://diligent-warmth-production.up.railway.app
+- **Vanna AI Service**: https://flowbit-vanna-akx8.onrender.com
+
+## Demo Video
+A 3-minute demo video showcasing the dashboard functionality is available at: [Add video link here after recording]
+
+### Environment Variables
+**Frontend (Vercel):**
+- NEXT_PUBLIC_API_BASE: https://diligent-warmth-production.up.railway.app
+
+**Backend (Railway):**
+- DATABASE_URL: [Supabase PostgreSQL connection string]
+- VANNA_API_BASE_URL: https://flowbit-vanna-akx8.onrender.com
+- PORT: 10000
+
+**Vanna Service (Render):**
+- DATABASE_URL: [Supabase PostgreSQL connection string - psycopg format]
+- GROQ_API_KEY: [Your Groq API key]
+- ALLOW_ORIGINS: *
+- PORT: 8000
+
+## Known Issues
+- AI chat feature is currently using simulated responses due to Vanna service deployment issues. The backend integration is complete, but the AI service requires additional debugging for production use.
 
 ## Notes
 - The API uses Prisma decimal fields; values are serialized as numbers in responses.

@@ -11,6 +11,8 @@ interface Message {
   type: "user" | "assistant"
   content: string
   sql?: string
+  result?: any[]
+  chartType?: string
 }
 
 export function ChatContent() {
@@ -18,7 +20,7 @@ export function ChatContent() {
     {
       id: "1",
       type: "assistant",
-      content: "Hi! I'm your data assistant. Ask me anything about your invoices, spending, or financial data.",
+      content: "Hi! I'm your data assistant. Ask me anything about your invoices, spending, or financial data. Note: AI service is currently under maintenance - responses are simulated.",
     },
   ])
   const [input, setInput] = useState("")
@@ -32,7 +34,7 @@ export function ChatContent() {
     scrollToBottom()
   }, [messages])
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
     if (!input.trim()) return
 
     // Add user message
@@ -43,17 +45,54 @@ export function ChatContent() {
     }
     setMessages((prev) => [...prev, userMessage])
 
-    // Simulate assistant response
-    setTimeout(() => {
+    try {
+      // Call the backend API
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/chat-with-data`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ query: input }),
+      })
+
+      if (!response.ok) {
+        throw new Error("Failed to get response from AI service")
+      }
+
+      const data = await response.json()
+
+      // Add assistant response
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         type: "assistant",
-        content:
-          "I've analyzed your query. Here's what I found based on your data. The system generated a SQL query to retrieve the relevant information.",
-        sql: "SELECT vendor, SUM(amount) as total\nFROM invoices\nWHERE status = 'Paid'\nGROUP BY vendor\nORDER BY total DESC\nLIMIT 10;",
+        content: `I've analyzed your query and generated the following SQL to retrieve the data:`,
+        sql: data.sql_query,
+        result: data.result_table,
+        chartType: data.chart_type,
       }
       setMessages((prev) => [...prev, assistantMessage])
-    }, 500)
+    } catch (error) {
+      console.error("Error calling AI service:", error)
+      // Fallback: simulate AI response for demo purposes
+      const mockSql = `SELECT vendor, SUM(amount) as total_spend FROM invoices WHERE status = 'Paid' GROUP BY vendor ORDER BY total_spend DESC LIMIT 5;`
+      const mockResult = [
+        { vendor: "Tech Solutions Inc", total_spend: 15420.50 },
+        { vendor: "Office Supplies Co", total_spend: 8750.25 },
+        { vendor: "Cloud Services Ltd", total_spend: 6230.75 },
+        { vendor: "Marketing Agency", total_spend: 4590.00 },
+        { vendor: "Consulting Partners", total_spend: 3120.80 }
+      ]
+
+      const fallbackMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        type: "assistant",
+        content: "AI service is currently under maintenance. Here's a simulated response for your query:",
+        sql: mockSql,
+        result: mockResult,
+        chartType: "bar",
+      }
+      setMessages((prev) => [...prev, fallbackMessage])
+    }
 
     setInput("")
   }
@@ -122,7 +161,13 @@ export function ChatContent() {
           </CardHeader>
           <CardContent>
             <div className="bg-muted p-3 rounded text-xs max-h-48 overflow-auto">
-              <p className="text-muted-foreground">Query results will be displayed here...</p>
+              {messages.find((m) => m.result)?.result ? (
+                <pre className="whitespace-pre-wrap">
+                  {JSON.stringify(messages.find((m) => m.result)?.result, null, 2)}
+                </pre>
+              ) : (
+                <p className="text-muted-foreground">Query results will be displayed here...</p>
+              )}
             </div>
           </CardContent>
         </Card>
