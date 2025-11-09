@@ -12,34 +12,42 @@ This monorepo provides a production-ready backend (Express + Prisma + PostgreSQL
 - Python 3.10+
 - PostgreSQL 14+
 
-## Environment variables
-Create `.env` files from the provided examples.
+## Environment Variables
+Create `.env` files in the respective directories.
 
-apps/api/.env
-- DATABASE_URL=postgresql://user:pass@host:5432/dbname
-- PORT=4000
-- VANNA_API_BASE_URL=http://localhost:8000
-- VANNA_API_KEY=
+### API (apps/api/.env)
+- `DATABASE_URL=postgresql://user:pass@host:5432/dbname` - PostgreSQL connection string
+- `PORT=4000` - Port for the API server
+- `VANNA_API_BASE_URL=http://localhost:8000` - Base URL for the Vanna AI service
+- `VANNA_API_KEY=` - Optional API key for Vanna service authentication
 
-apps/services/vanna/.env
-- DATABASE_URL=postgresql+psycopg://user:pass@host:5432/dbname
-- GROQ_API_KEY={{GROQ_API_KEY}}
-- PORT=8000
-- ALLOW_ORIGINS=*
+### Vanna AI Service (apps/services/vanna/.env)
+- `DATABASE_URL=postgresql+psycopg://user:pass@host:5432/dbname` - PostgreSQL connection string (psycopg format)
+- `GROQ_API_KEY={{GROQ_API_KEY}}` - API key for Groq LLM
+- `PORT=8000` - Port for the Vanna service
+- `ALLOW_ORIGINS=*` - CORS allowed origins
 
-Frontend expects:
-- NEXT_PUBLIC_API_BASE=/api
-- NEXT_PUBLIC_APP_URL=https://yourapp.vercel.app
+### Frontend (apps/web/.env.local)
+- `NEXT_PUBLIC_API_BASE=/api` - Base path for API calls
+- `NEXT_PUBLIC_APP_URL=https://yourapp.vercel.app` - Public URL of the app
 
-## Database schema (3NF)
-Tables: vendors, customers, invoices, line_items, payments.
-Relationships:
-- vendors 1—* invoices
-- customers 1—* invoices
-- invoices 1—* line_items
-- invoices 1—* payments
+## Database Schema Overview (3NF)
+The database follows Third Normal Form (3NF) with the following tables and relationships:
 
-See `apps/api/prisma/schema.prisma`.
+### Tables
+- **vendors**: Stores vendor information (id, name, category, contact details).
+- **customers**: Stores customer information (id, name, industry, contact details).
+- **invoices**: Core table for invoices (id, invoice_number, vendor_id, customer_id, amount, status, dates, category).
+- **line_items**: Invoice line items (id, invoice_id, description, quantity, unit_price, total_price).
+- **payments**: Payment records (id, invoice_id, payment_date, payment_method, amount_paid).
+
+### Relationships
+- vendors 1—* invoices (one vendor can have many invoices)
+- customers 1—* invoices (one customer can have many invoices)
+- invoices 1—* line_items (one invoice can have many line items)
+- invoices 1—* payments (one invoice can have many payments)
+
+For a visual ER diagram, see `docs/ER_Diagram.png` or refer to `apps/api/prisma/schema.prisma`.
 
 ## Setup: API
 ```bash
@@ -53,14 +61,137 @@ npm run dev
 ```
 API runs on http://localhost:4000
 
+## API Documentation
+
+### Base URL
+The API runs on `http://localhost:4000` (or configured PORT).
+
 ### Endpoints
-- GET /stats → { spend, invoices, uploads, avgValue }
-- GET /invoice-trends → [{ ym, invoice_count, total_spend }]
-- GET /vendors/top10 → [{ vendor_id, name, total_spend }]
-- GET /category-spend → [{ category, total_spend }]
-- GET /cash-outflow → [{ ym, projected_outflow, paid }]
-- GET /invoices?page=1&perPage=20&search=&status=&category=
-- POST /chat-with-data { query } → proxies to AI service
+
+#### GET /health
+Health check endpoint.
+- **Response**: `{ "ok": true }`
+
+#### GET /stats
+Retrieves overall statistics.
+- **Response Example**:
+  ```json
+  {
+    "spend": 150000.50,
+    "invoices": 250,
+    "uploads": 250,
+    "avgValue": 600.00
+  }
+  ```
+
+#### GET /invoice-trends
+Retrieves invoice trends over time.
+- **Query Parameters**:
+  - `months` (optional, default: 12): Number of months to look back.
+- **Response Example**:
+  ```json
+  [
+    {
+      "ym": "2023-10",
+      "invoice_count": 20,
+      "total_spend": 12000.00
+    }
+  ]
+  ```
+
+#### GET /vendors/top10
+Retrieves top 10 vendors by total spend.
+- **Response Example**:
+  ```json
+  [
+    {
+      "vendor_id": 1,
+      "name": "Vendor A",
+      "total_spend": 50000.00
+    }
+  ]
+  ```
+
+#### GET /category-spend
+Retrieves spend by category.
+- **Response Example**:
+  ```json
+  [
+    {
+      "category": "Office Supplies",
+      "total_spend": 30000.00
+    }
+  ]
+  ```
+
+#### GET /cash-outflow
+Retrieves projected cash outflow vs. paid amounts.
+- **Query Parameters**:
+  - `months` (optional, default: 6): Number of months ahead.
+- **Response Example**:
+  ```json
+  [
+    {
+      "ym": "2023-11",
+      "projected_outflow": 25000.00,
+      "paid": 20000.00
+    }
+  ]
+  ```
+
+#### GET /invoices
+Lists invoices with pagination and filters.
+- **Query Parameters**:
+  - `page` (optional, default: 1): Page number.
+  - `perPage` (optional, default: 20): Items per page.
+  - `search` (optional): Search term for invoice number, vendor, or customer.
+  - `status` (optional): Filter by invoice status (DRAFT, PENDING, OVERDUE, PAID, CANCELLED).
+  - `category` (optional): Filter by category.
+- **Response Example**:
+  ```json
+  {
+    "page": 1,
+    "perPage": 20,
+    "total": 250,
+    "items": [
+      {
+        "id": 1,
+        "invoice_number": "INV-001",
+        "vendor": "Vendor A",
+        "customer": "Customer X",
+        "amount": 1000.00,
+        "status": "PAID",
+        "issue_date": "2023-10-01T00:00:00.000Z",
+        "due_date": "2023-10-15T00:00:00.000Z",
+        "category": "Office Supplies",
+        "line_item_count": 3,
+        "payment_count": 1
+      }
+    ]
+  }
+  ```
+
+#### POST /chat-with-data
+Proxies natural language queries to the AI service for SQL generation and execution.
+- **Request Body**:
+  ```json
+  {
+    "query": "What is the total spend by category?"
+  }
+  ```
+- **Response Example**:
+  ```json
+  {
+    "sql_query": "SELECT category, SUM(amount) as total_spend FROM invoices GROUP BY category;",
+    "result_table": [
+      {
+        "category": "Office Supplies",
+        "total_spend": 30000.00
+      }
+    ],
+    "chart_type": "bar"
+  }
+  ```
 
 ## Setup: Vanna AI service
 ```bash
@@ -72,11 +203,25 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 Health: GET /health
 Ask: POST /ask { question, limit } → { sql_query, result_table, chart_type }
 
-### AI flow
-1) Frontend → apps/api POST /chat-with-data { query }
-2) apps/api → apps/services/vanna /ask
-3) Vanna service uses Groq to generate SQL against live DB schema, executes safely (SELECT-only), returns JSON
-4) Frontend renders table/chart based on `chart_type`
+## Explanation of “Chat with Data” Workflow
+
+The "Chat with Data" feature allows users to query the database using natural language, which is converted to SQL, executed, and visualized. The workflow is as follows:
+
+1. **Frontend → API**: The user enters a query (e.g., "What is the total spend by category?") in the frontend chat interface. The frontend sends a POST request to `/chat-with-data` on the API with the query in the request body.
+
+2. **API → Vanna Service**: The API receives the query and proxies it to the Vanna AI service by making a POST request to `/ask` on the Vanna service (configured via `VANNA_API_BASE_URL`). The request includes the natural language question and a limit (default 500 rows).
+
+3. **Vanna Service → SQL Generation**: The Vanna service fetches the current database schema (table structures, columns, relationships) and uses the Groq LLM to generate a safe SELECT SQL query based on the user's question. It ensures the query is read-only (blocks INSERT, UPDATE, DELETE, etc.) and enforces a LIMIT to prevent excessive data retrieval.
+
+4. **SQL Execution → Database**: The generated SQL is executed against the live PostgreSQL database. The results are fetched as a list of dictionaries (rows).
+
+5. **Result Processing**: The Vanna service infers a chart type (e.g., "bar", "line", "table") based on the data structure and returns the SQL query, result table, and chart type as JSON.
+
+6. **Vanna Service → API**: The API receives the response from Vanna and forwards it back to the frontend.
+
+7. **API → Frontend**: The frontend receives the JSON response and renders the results. If a chart type is specified, it displays a chart (e.g., bar chart for category spend); otherwise, it shows a table.
+
+This workflow enables non-technical users to interact with data through conversational queries, leveraging AI for SQL generation while maintaining security and performance safeguards.
 
 ## Seeding
 `apps/data/Analytics_Test_Data.json` is normalized. Seed script upserts vendors/customers by unique name and inserts invoices with line_items and payments.
