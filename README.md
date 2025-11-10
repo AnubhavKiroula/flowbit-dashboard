@@ -28,8 +28,8 @@ Create `.env` files in the respective directories.
 - `ALLOW_ORIGINS=*` - CORS allowed origins
 
 ### Frontend (apps/web/.env.local)
-- `NEXT_PUBLIC_API_BASE=/api` - Base path for API calls
-- `NEXT_PUBLIC_APP_URL=https://yourapp.vercel.app` - Public URL of the app
+- `NEXT_PUBLIC_API_BASE=http://localhost:4000` - Local API base URL (do not use `/api` unless you configure rewrites)
+- `NEXT_PUBLIC_APP_URL=http://localhost:3000` - Local app URL
 
 ## Database Schema Overview (3NF)
 The database follows Third Normal Form (3NF) with the following tables and relationships:
@@ -256,10 +256,149 @@ A 3-minute demo video showcasing the dashboard functionality is available at: [A
 - ALLOW_ORIGINS: *
 - PORT: 8000
 
-## Known Issues
-- AI chat feature is currently using simulated responses due to Vanna service deployment issues. The backend integration is complete, but the AI service requires additional debugging for production use.
+## Architecture
+
+This is a full-stack monorepo application with three main services:
+
+1. **Frontend (Next.js)** - Modern React-based dashboard UI
+2. **API (Node.js + Express + Prisma)** - RESTful API for data operations
+3. **AI Service (Python + FastAPI + Groq)** - Natural language to SQL conversion
+
+## Features
+
+- 📊 **Interactive Dashboard** - Real-time financial analytics and visualizations
+- 💬 **Chat with Data** - Ask questions in natural language, get SQL results
+- 🤖 **AI-Powered Insights** - Groq LLM generates SQL from user queries
+- 📈 **Data Visualization** - Charts and graphs for spending trends
+- 🔍 **Invoice Management** - Search, filter, and paginate invoices
+- 🔒 **Security** - SQL injection prevention, read-only queries enforced
+
+## Tech Stack
+
+**Frontend:**
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- shadcn/ui components
+
+**Backend API:**
+- Node.js + Express
+- TypeScript
+- Prisma ORM
+- PostgreSQL (Supabase)
+
+**AI Service:**
+- Python 3.14+
+- FastAPI
+- Groq API (LLaMA 3.1)
+- psycopg (PostgreSQL driver)
+
+## Local Development
+
+### Prerequisites
+- Node.js 18+
+- Python 3.10+
+- PostgreSQL database (or use Supabase)
+- Groq API key ([Get one free](https://console.groq.com))
+
+### 1. Clone and Install
+```bash
+git clone <your-repo-url>
+cd flowbit-assignment
+npm install
+```
+
+### 2. Setup Environment Variables
+
+Create `.env` files in each service directory:
+
+**apps/api/.env:**
+```env
+DATABASE_URL=postgresql://user:pass@host:5432/dbname?pgbouncer=true&connection_limit=1
+PORT=4000
+VANNA_API_BASE_URL=http://localhost:8000
+VANNA_API_KEY=
+```
+
+**apps/services/vanna/.env:**
+```env
+DATABASE_URL=postgresql://user:pass@host:5432/dbname?sslmode=require
+GROQ_API_KEY=your_groq_api_key_here
+PORT=8000
+ALLOW_ORIGINS=*
+```
+
+**apps/web/.env.local:**
+```env
+NEXT_PUBLIC_API_BASE=http://localhost:4000
+```
+
+### 3. Setup Database
+```bash
+cd apps/api
+npm run prisma:generate
+npm run prisma:migrate
+npm run db:seed
+```
+
+### 4. Start All Services
+
+**Terminal 1 - API:**
+```bash
+cd apps/api
+npm run dev
+```
+
+**Terminal 2 - Python AI Service:**
+```bash
+cd apps/services/vanna
+pip install fastapi uvicorn psycopg python-dotenv groq
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+**Terminal 3 - Frontend:**
+```bash
+cd apps/web
+npm run dev
+```
+
+Access the app at http://localhost:3000
+
+## Deployment
+
+The application is deployed across three platforms:
+
+- **Frontend**: Vercel (auto-deploys from main branch)
+- **API**: Railway (auto-deploys from main branch)
+- **AI Service**: Render (auto-deploys from main branch)
+
+Environment variables must be configured in each platform's dashboard.
+
+## Project Structure
+
+```
+flowbit-assignment/
+├── apps/
+│   ├── api/                 # Node.js Express API
+│   │   ├── src/
+│   │   │   ├── controllers/ # Route handlers
+│   │   │   ├── routes/      # API routes
+│   │   │   └── prisma/      # Database schema
+│   │   └── scripts/         # Seed scripts
+│   ├── services/
+│   │   └── vanna/          # Python AI service
+│   │       ├── main.py     # FastAPI app
+│   │       ├── db.py       # Database connection
+│   │       ├── groq_client.py # LLM integration
+│   │       └── schemas.py  # Pydantic models
+│   └── web/                # Next.js frontend
+│       ├── app/            # App router pages
+│       └── components/     # React components
+└── apps/data/              # Seed data
+```
 
 ## Notes
-- The API uses Prisma decimal fields; values are serialized as numbers in responses.
-- The Vanna service blocks non-SELECT SQL and enforces LIMIT to mitigate risk.
-- "uploads" in /stats uses invoice count as a proxy (adjust if you add an uploads table).
+- The API uses Prisma decimal fields; values are serialized as numbers in responses
+- The AI service blocks non-SELECT SQL and enforces LIMIT to prevent abuse
+- All enum values (e.g., InvoiceStatus) are UPPERCASE in the database
+- The Python service auto-reloads on code changes with `--reload` flag

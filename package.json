@@ -1,14 +1,13 @@
 {
-    "name": "flowbit-assignment",
-    "private": true,
-    "workspaces": [
-      "apps/*",
-      "services/*"
-    ],
-    "scripts": {
-      "dev:web": "npm --workspace apps/web run dev",
-      "dev:api": "npm --workspace apps/api run dev",
-      "dev:vanna": "python services/vanna/main.py"
-    }
+  "name": "flowbit-assignment",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "npm --workspace apps/api run dev",
+    "dev:vanna": "python -m uvicorn apps.services.vanna.main:app --host 0.0.0.0 --port 8000"
   }
-  
+}

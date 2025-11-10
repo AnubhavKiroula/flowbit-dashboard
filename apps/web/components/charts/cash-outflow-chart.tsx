@@ -45,7 +45,7 @@ export function CashOutflowChart() {
           <p className="text-card-foreground font-semibold text-sm">{label}</p>
           {payload.map((entry: any, index: number) => (
             <p key={index} style={{ color: entry.color }} className="text-sm">
-              {entry.name}: ${entry.value?.toLocaleString()}
+              {entry.name}: {entry.value != null ? new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(entry.value) : '—'}
             </p>
           ))}
         </div>
@@ -61,13 +61,13 @@ export function CashOutflowChart() {
   return (
     <ResponsiveContainer width="100%" height={300}>
       <BarChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.2} />
-        <XAxis dataKey="week" stroke="currentColor" />
-        <YAxis stroke="currentColor" />
+        <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,.25)" />
+        <XAxis dataKey="week" stroke="rgba(100,116,139,.9)" tickLine={false} axisLine={{ stroke: 'rgba(148,163,184,.4)' }} />
+        <YAxis stroke="rgba(100,116,139,.9)" tickLine={false} axisLine={{ stroke: 'rgba(148,163,184,.4)' }} />
         <Tooltip content={<CustomTooltip />} />
         <Legend />
-        <Bar dataKey="forecast" fill="hsl(var(--chart-4))" name="Forecasted" />
-        <Bar dataKey="actual" fill="hsl(var(--chart-1))" name="Actual" />
+        <Bar dataKey="forecast" fill="#A5B4FC" name="Forecasted" radius={[4,4,0,0]} />
+        <Bar dataKey="actual" fill="#10B981" name="Actual" radius={[4,4,0,0]} />
       </BarChart>
     </ResponsiveContainer>
   )

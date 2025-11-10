@@ -1,61 +1,82 @@
 
-> flowbit-api@1.0.0 dev D:\flowbit-assignment\apps\api
+> flowbit-api@1.0.0 dev
 > ts-node-dev --respawn --transpile-only src/index.ts
 
-[INFO] 22:48:02 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 5.9.3)
-Compilation error in D:\flowbit-assignment\apps\api\src\index.ts
-Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
-    at Object.<anonymous> (D:\flowbit-assignment\apps\api\src\index.ts:1:7)
-    at Module.<anonymous> (node:internal/modules/cjs/loader:1706:14)
-    at Module._compile (D:\flowbit-assignment\apps\api\node_modules\.pnpm\source-map-support@0.5.21\node_modules\source-map-support\source-map-support.js:568:25)
-    at Module.m._compile (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:69:33)
-    at node:internal/modules/cjs/loader:1839:10
-    at require.extensions..jsx.require.extensions..js (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:114:20)
-    at require.extensions.<computed> (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:71:20)
-    at Object.nodeDevHook [as .ts] (D:\flowbit-assignment\apps\api\node_modules\.pnpm\ts-node-dev@2.0.0_@types+node@22.19.0_typescript@5.9.3\node_modules\ts-node-dev\lib\hook.js:63:13)
-    at Module.load (node:internal/modules/cjs/loader:1441:32)
-    at Function._load (node:internal/modules/cjs/loader:1263:12)
-[ERROR] 22:48:02 Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
-[INFO] 22:49:38 Reinitializing TS compilation
-[INFO] 22:49:38 Restarting: D:\flowbit-assignment\apps\api\tsconfig.json has been modified
-Compilation error in D:\flowbit-assignment\apps\api\src\index.ts
-Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
-    at Object.<anonymous> (D:\flowbit-assignment\apps\api\src\index.ts:1:7)
-    at Module.<anonymous> (node:internal/modules/cjs/loader:1706:14)
-    at Module._compile (D:\flowbit-assignment\apps\api\node_modules\.pnpm\source-map-support@0.5.21\node_modules\source-map-support\source-map-support.js:568:25)
-    at Module.m._compile (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:69:33)
-    at node:internal/modules/cjs/loader:1839:10
-    at require.extensions..jsx.require.extensions..js (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:114:20)
-    at require.extensions.<computed> (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:71:20)
-    at Object.nodeDevHook [as .ts] (D:\flowbit-assignment\apps\api\node_modules\.pnpm\ts-node-dev@2.0.0_@types+node@22.19.0_typescript@5.9.3\node_modules\ts-node-dev\lib\hook.js:63:13)
-    at Module.load (node:internal/modules/cjs/loader:1441:32)
-    at Function._load (node:internal/modules/cjs/loader:1263:12)
-[ERROR] 22:49:38 Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
-[INFO] 22:56:25 Restarting: D:\flowbit-assignment\apps\api\src\index.ts has been modified
-Compilation error in D:\flowbit-assignment\apps\api\src\index.ts
-Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
-    at Object.<anonymous> (D:\flowbit-assignment\apps\api\src\index.ts:1:7)
-    at Module.<anonymous> (node:internal/modules/cjs/loader:1706:14)
-    at Module._compile (D:\flowbit-assignment\apps\api\node_modules\.pnpm\source-map-support@0.5.21\node_modules\source-map-support\source-map-support.js:568:25)
-    at Module.m._compile (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:69:33)
-    at node:internal/modules/cjs/loader:1839:10
-    at require.extensions..jsx.require.extensions..js (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:114:20)
-    at require.extensions.<computed> (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:71:20)
-    at Object.nodeDevHook [as .ts] (D:\flowbit-assignment\apps\api\node_modules\.pnpm\ts-node-dev@2.0.0_@types+node@22.19.0_typescript@5.9.3\node_modules\ts-node-dev\lib\hook.js:63:13)
-    at Module.load (node:internal/modules/cjs/loader:1441:32)
-    at Function._load (node:internal/modules/cjs/loader:1263:12)
-[ERROR] 22:56:26 Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
-[INFO] 23:32:26 Restarting: D:\flowbit-assignment\apps\api\src\index.ts has been modified
-Compilation error in D:\flowbit-assignment\apps\api\src\index.ts
-Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
-    at Object.<anonymous> (D:\flowbit-assignment\apps\api\src\index.ts:1:7)
-    at Module.<anonymous> (node:internal/modules/cjs/loader:1706:14)
-    at Module._compile (D:\flowbit-assignment\apps\api\node_modules\.pnpm\source-map-support@0.5.21\node_modules\source-map-support\source-map-support.js:568:25)
-    at Module.m._compile (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:69:33)
-    at node:internal/modules/cjs/loader:1839:10
-    at require.extensions..jsx.require.extensions..js (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:114:20)
-    at require.extensions.<computed> (C:\Users\Anubhav Kiroula\AppData\Local\Temp\ts-node-dev-hook-29584869566284167.js:71:20)
-    at Object.nodeDevHook [as .ts] (D:\flowbit-assignment\apps\api\node_modules\.pnpm\ts-node-dev@2.0.0_@types+node@22.19.0_typescript@5.9.3\node_modules\ts-node-dev\lib\hook.js:63:13)
-    at Module.load (node:internal/modules/cjs/loader:1441:32)
-    at Function._load (node:internal/modules/cjs/loader:1263:12)
-[ERROR] 23:32:26 Error: Must use import to load ES Module: D:\flowbit-assignment\apps\api\src\index.ts
+[INFO] 23:08:17 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 5.9.3)
+API listening on :4000
+[INFO] 23:19:37 Restarting: D:\flowbit-assignment\apps\api\src\controllers\stats.controller.ts has been modified
+API listening on :4000
+[INFO] 23:28:40 Restarting: D:\flowbit-assignment\apps\api\src\controllers\stats.controller.ts has been modified
+API listening on :4000
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Io, cause: Some(Os { code: 10054, kind: ConnectionReset, message: "An existing connection was forcibly closed by the remote host." }) }
+prisma:error 
+Invalid `prisma.$queryRawUnsafe()` invocation:
+
+
+Can't reach database server at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`
+
+Please make sure your database server is running at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`.
+PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRawUnsafe()` invocation:
+
+
+Can't reach database server at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`
+
+Please make sure your database server is running at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`.
+    at $n.handleRequestError (D:\flowbit-assignment\apps\api\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:7315)
+    at $n.handleAndLogRequestError (D:\flowbit-assignment\apps\api\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:6623)
+    at $n.request (D:\flowbit-assignment\apps\api\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:6307)
+    at l (D:\flowbit-assignment\apps\api\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:130:9633)
+    at getCategorySpend (D:\flowbit-assignment\apps\api\src\controllers\stats.controller.ts:74:16)
+prisma:error 
+Invalid `prisma.invoice.aggregate()` invocation in
+D:\flowbit-assignment\apps\api\src\controllers\stats.controller.ts:102:22
+
+   99 const e = endOfMonth(d);
+  100 
+  101 const [projectedAgg, paidAgg] = await Promise.all([
+→ 102   prisma.invoice.aggregate(
+Can't reach database server at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`
+
+Please make sure your database server is running at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`.
+prisma:error 
+Invalid `prisma.invoice.aggregate()` invocation in
+D:\flowbit-assignment\apps\api\src\controllers\stats.controller.ts:12:20
+
+   9 const [ytdCount, ytdSum, ytdAvg] = await Promise.all([
+  10   prisma.invoice.count({ where: { issueDate: { gte: ytdStart, lte: now } } }),
+  11   prisma.invoice.aggregate({ where: { issueDate: { gte: ytdStart, lte: now } }, _sum: { amount: true } }),
+→ 12   prisma.invoice.aggregate(
+Can't reach database server at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`
+
+Please make sure your database server is running at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`.
+[ERROR] 21:08:32 PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRawUnsafe()` invocation:
+
+
+Can't reach database server at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`
+
+Please make sure your database server is running at `db.ugjuvqwzgcftkgjnzocm.supabase.co:5432`.

@@ -41,7 +41,7 @@ export function SpendByVendorChart() {
         <div className="bg-card text-card-foreground border border-border rounded-md p-3 shadow-lg">
           <p className="font-semibold text-sm">{payload[0].payload.vendor}</p>
           <p style={{ color: payload[0].color }} className="text-sm">
-            {payload[0].name}: ${payload[0].value.toLocaleString()}
+            {payload[0].name}: {new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(payload[0].value)}
           </p>
         </div>
       )
@@ -52,11 +52,11 @@ export function SpendByVendorChart() {
   return (
     <ResponsiveContainer width="100%" height={300}>
       <BarChart data={data} layout="vertical">
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis type="number" />
-        <YAxis type="category" dataKey="vendor" width={100} />
+        <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,.25)" />
+        <XAxis type="number" stroke="rgba(100,116,139,.9)" tickLine={false} axisLine={{ stroke: 'rgba(148,163,184,.4)' }} />
+        <YAxis type="category" dataKey="vendor" width={120} stroke="rgba(100,116,139,.9)" tickLine={false} axisLine={{ stroke: 'rgba(148,163,184,.4)' }} />
         <Tooltip content={<CustomTooltip />} />
-        <Bar dataKey="spend" fill="hsl(var(--chart-3))" />
+        <Bar dataKey="spend" fill="#A5B4FC" radius={[4,4,4,4]} barSize={18} />
       </BarChart>
     </ResponsiveContainer>
   )

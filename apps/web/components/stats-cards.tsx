@@ -10,6 +10,7 @@ interface StatsData {
   documentsUploaded: number
   averageInvoiceValue: number
 }
+const eur = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
 
 export function StatsCards() {
   const [stats, setStats] = useState<StatsData | null>(null)
@@ -24,12 +25,12 @@ export function StatsCards() {
         setStats(data)
       } catch (error) {
         console.error('Error fetching stats:', error)
-        // Fallback to mock data if fetch fails
+        // Fallback to mock data if fetch fails (minimal)
         setStats({
-          totalSpend: 24580.5,
-          invoicesProcessed: 1284,
-          documentsUploaded: 856,
-          averageInvoiceValue: 191.25,
+          totalSpend: 0,
+          invoicesProcessed: 0,
+          documentsUploaded: 0,
+          averageInvoiceValue: 0,
         })
       } finally {
         setLoading(false)
@@ -39,64 +40,56 @@ export function StatsCards() {
     fetchStats()
   }, [])
 
-  if (loading) {
-    return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Card key={i}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Loading...</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">-</div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    )
-  }
-
-  if (!stats) return null
-
-  const statItems = [
+  const statsCards = stats ? [
     {
       title: "Total Spend",
-      value: `$${(stats.totalSpend / 1000).toFixed(1)}k`,
+      subtitle: "(YTD)",
+      value: eur.format(stats.totalSpend || 0),
       change: "+12.5%",
       icon: DollarSign,
       color: "bg-blue-500/10 text-blue-600",
     },
     {
-      title: "Invoices Processed",
-      value: stats.invoicesProcessed.toString(),
+      title: "Total Invoices Processed",
+      value: `${stats.invoicesProcessed ?? 0}`,
       change: "+8.2%",
       icon: FileText,
       color: "bg-purple-500/10 text-purple-600",
     },
     {
       title: "Documents Uploaded",
-      value: stats.documentsUploaded.toString(),
+      subtitle: "This Month",
+      value: `${stats.documentsUploaded ?? 0}`,
       change: "+15.3%",
       icon: Upload,
       color: "bg-green-500/10 text-green-600",
     },
     {
       title: "Average Invoice Value",
-      value: `$${stats.averageInvoiceValue.toFixed(2)}`,
+      value: eur.format(stats.averageInvoiceValue || 0),
       change: "+3.1%",
       icon: TrendingUp,
       color: "bg-orange-500/10 text-orange-600",
     },
-  ]
+  ] : []
+
+  if (loading) {
+    return <div>Loading stats...</div>
+  }
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      {statItems.map((stat) => {
+      {statsCards.map((stat) => {
         const Icon = stat.icon
         return (
           <Card key={stat.title}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
+              <CardTitle className="text-sm font-medium flex items-center gap-2">
+                <span>{stat.title}</span>
+                {('subtitle' in stat) && (stat as any).subtitle ? (
+                  <span className="text-[10px] text-muted-foreground">{(stat as any).subtitle}</span>
+                ) : null}
+              </CardTitle>
               <div className={`p-2 rounded-lg ${stat.color}`}>
                 <Icon className="w-4 h-4" />
               </div>
@@ -104,7 +97,7 @@ export function StatsCards() {
             <CardContent>
               <div className="text-2xl font-bold">{stat.value}</div>
               <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
-                <ArrowUpRight className="w-3 h-3 text-green-600" />
+                <ArrowUpRight className="w-3 h-3 text-emerald-600" />
                 {stat.change}
               </p>
             </CardContent>

@@ -20,7 +20,7 @@ export function ChatContent() {
     {
       id: "1",
       type: "assistant",
-      content: "Hi! I'm your data assistant. Ask me anything about your invoices, spending, or financial data. Note: AI service is currently under maintenance - responses are simulated.",
+      content: "Hi! I'm your data assistant. Ask me anything about your invoices, spending, or financial data.",
     },
   ])
   const [input, setInput] = useState("")
@@ -56,40 +56,27 @@ export function ChatContent() {
       })
 
       if (!response.ok) {
-        throw new Error("Failed to get response from AI service")
+        const txt = await response.text().catch(() => '')
+        throw new Error(txt || `AI service error: ${response.status}`)
       }
 
       const data = await response.json()
 
-      // Add assistant response
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         type: "assistant",
-        content: `I've analyzed your query and generated the following SQL to retrieve the data:`,
+        content: `Generated SQL and results ready.`,
         sql: data.sql_query,
         result: data.result_table,
         chartType: data.chart_type,
       }
       setMessages((prev) => [...prev, assistantMessage])
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error calling AI service:", error)
-      // Fallback: simulate AI response for demo purposes
-      const mockSql = `SELECT vendor, SUM(amount) as total_spend FROM invoices WHERE status = 'Paid' GROUP BY vendor ORDER BY total_spend DESC LIMIT 5;`
-      const mockResult = [
-        { vendor: "Tech Solutions Inc", total_spend: 15420.50 },
-        { vendor: "Office Supplies Co", total_spend: 8750.25 },
-        { vendor: "Cloud Services Ltd", total_spend: 6230.75 },
-        { vendor: "Marketing Agency", total_spend: 4590.00 },
-        { vendor: "Consulting Partners", total_spend: 3120.80 }
-      ]
-
       const fallbackMessage: Message = {
         id: (Date.now() + 1).toString(),
         type: "assistant",
-        content: "AI service is currently under maintenance. Here's a simulated response for your query:",
-        sql: mockSql,
-        result: mockResult,
-        chartType: "bar",
+        content: `Error: ${error?.message || 'Unknown error'}`,
       }
       setMessages((prev) => [...prev, fallbackMessage])
     }
@@ -161,13 +148,29 @@ export function ChatContent() {
           </CardHeader>
           <CardContent>
             <div className="bg-muted p-3 rounded text-xs max-h-48 overflow-auto">
-              {messages.find((m) => m.result)?.result ? (
-                <pre className="whitespace-pre-wrap">
-                  {JSON.stringify(messages.find((m) => m.result)?.result, null, 2)}
-                </pre>
-              ) : (
-                <p className="text-muted-foreground">Query results will be displayed here...</p>
-              )}
+              {(() => {
+                const m = messages.find((m) => m.result)
+                if (!m?.result || !Array.isArray(m.result) || m.result.length === 0) {
+                  return <p className="text-muted-foreground">Query results will be displayed here...</p>
+                }
+                const cols = Object.keys(m.result[0])
+                return (
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr>
+                        {cols.map(c => <th key={c} className="text-left pr-2 pb-1 border-b border-border">{c}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {m.result.slice(0,50).map((row, idx) => (
+                        <tr key={idx} className="border-b border-border">
+                          {cols.map(c => <td key={c} className="pr-2 py-1">{String(row[c])}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )
+              })()}
             </div>
           </CardContent>
         </Card>

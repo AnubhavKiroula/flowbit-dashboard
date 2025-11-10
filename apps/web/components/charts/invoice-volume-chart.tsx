@@ -43,7 +43,7 @@ export function InvoiceVolumeChart() {
           <p className="font-semibold text-sm">{label}</p>
           {payload.map((entry: any, index: number) => (
             <p key={index} style={{ color: entry.color }} className="text-sm">
-              {entry.name}: ${entry.value.toLocaleString()}
+              {entry.name}: {new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(entry.value)}
             </p>
           ))}
         </div>
@@ -55,29 +55,29 @@ export function InvoiceVolumeChart() {
   return (
     <ResponsiveContainer width="100%" height={300}>
       <LineChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="month" />
-        <YAxis />
+        <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,.25)" />
+        <XAxis dataKey="month" stroke="rgba(100,116,139,.9)" tickLine={false} axisLine={{ stroke: 'rgba(148,163,184,.4)' }} />
+        <YAxis stroke="rgba(100,116,139,.9)" tickLine={false} axisLine={{ stroke: 'rgba(148,163,184,.4)' }} />
         <Tooltip content={<CustomTooltip />} />
-        <Legend />
+        <Legend wrapperStyle={{ color: 'rgba(71,85,105,.9)' }} />
         <Line
-          type="natural"
+          type="monotone"
           dataKey="volume"
-          stroke="hsl(var(--chart-1))"
+          stroke="#6366F1"
           name="Invoice Count"
-          strokeWidth={3.5}
-          dot={{ fill: "hsl(var(--chart-1))", r: 6, strokeWidth: 2.5, stroke: "white" }}
-          activeDot={{ r: 8 }}
+          strokeWidth={3}
+          dot={{ fill: "#6366F1", r: 4, strokeWidth: 2, stroke: "white" }}
+          activeDot={{ r: 6 }}
           isAnimationActive={true}
         />
         <Line
-          type="natural"
+          type="monotone"
           dataKey="value"
-          stroke="hsl(var(--chart-2))"
-          name="Total Value ($)"
-          strokeWidth={3.5}
-          dot={{ fill: "hsl(var(--chart-2))", r: 6, strokeWidth: 2.5, stroke: "white" }}
-          activeDot={{ r: 8 }}
+          stroke="#10B981"
+          name="Total Value (€)"
+          strokeWidth={3}
+          dot={{ fill: "#10B981", r: 4, strokeWidth: 2, stroke: "white" }}
+          activeDot={{ r: 6 }}
           isAnimationActive={true}
         />
       </LineChart>

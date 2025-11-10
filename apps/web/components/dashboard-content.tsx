@@ -2,7 +2,7 @@
 
 import { StatsCards } from "@/components/stats-cards"
 import { ChartsGrid } from "@/components/charts-grid"
-import { InvoicesTable } from "@/components/invoices-table"
+import { InvoicesByVendor } from "@/components/invoices-by-vendor"
 
 export function DashboardContent() {
   return (
@@ -13,8 +13,8 @@ export function DashboardContent() {
       {/* Charts Grid */}
       <ChartsGrid />
 
-      {/* Invoices Table */}
-      <InvoicesTable />
+      {/* Invoices by Vendor (table) */}
+      <InvoicesByVendor />
     </div>
   )
 }

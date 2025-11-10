@@ -6,11 +6,22 @@ import path from 'path';
 const prisma = new PrismaClient();
 
 function resolveDataPath() {
-  const p1 = path.resolve(process.cwd(), '..', 'data', 'Analytics_Test_Data.json');
-  const p2 = path.resolve(process.cwd(), 'apps', 'data', 'Analytics_Test_Data.json');
-  if (existsSync(p1)) return p1;
-  if (existsSync(p2)) return p2;
-  return path.resolve(process.cwd(), '..', '..', 'apps', 'data', 'Analytics_Test_Data.json');
+  const candidates = [
+    // Root of repo
+    path.resolve(process.cwd(), '..', '..', 'Analytics_Test_Data.json'),
+    path.resolve(process.cwd(), '..', '..', 'analytics_Test_data.json'),
+    // data/ directories
+    path.resolve(process.cwd(), '..', 'data', 'Analytics_Test_Data.json'),
+    path.resolve(process.cwd(), '..', 'data', 'analytics_Test_data.json'),
+    path.resolve(process.cwd(), 'apps', 'data', 'Analytics_Test_Data.json'),
+    path.resolve(process.cwd(), 'apps', 'data', 'analytics_Test_data.json'),
+    path.resolve(process.cwd(), '..', '..', 'apps', 'data', 'Analytics_Test_Data.json'),
+    path.resolve(process.cwd(), '..', '..', 'apps', 'data', 'analytics_Test_data.json'),
+  ];
+  for (const p of candidates) {
+    if (existsSync(p)) return p;
+  }
+  return candidates[0];
 }
 
 async function main() {

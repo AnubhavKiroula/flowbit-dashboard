@@ -23,7 +23,8 @@ def generate_sql(schema_text: str, question: str) -> str:
     system = (
         "You are a senior data analyst. Generate a single PostgreSQL SQL SELECT statement only. "
         "Use the provided database schema. Prefer fields like amount, issue_date, due_date, status, category. "
-        "Rules: Return ONLY the SQL without explanation. Use double quotes for identifiers. Limit rows to 500."
+        "Rules: Return ONLY the SQL without explanation. Use double quotes for identifiers. Do NOT add LIMIT clause. "
+        "IMPORTANT: InvoiceStatus enum values are UPPERCASE: DRAFT, PENDING, OVERDUE, PAID, CANCELLED."
     )
     user = f"Schema:\n{schema_text}\n\nQuestion: {question}\nOutput only SQL:"
     resp = client.chat.completions.create(
@@ -39,4 +40,4 @@ def generate_sql(schema_text: str, question: str) -> str:
     # Strip markdown fences if present
     if text.startswith("```"):
         text = "\n".join([line for line in text.splitlines() if not line.strip().startswith("```")])
-    return text.strip().rstrip(';') + " LIMIT 500"
+    return text.strip().rstrip(';')

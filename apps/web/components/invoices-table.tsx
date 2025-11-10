@@ -1,12 +1,13 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { ArrowUpDown } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { getInvoicesForTable } from "@/lib/analytics-data"
 
 interface Invoice {
   id: string
@@ -32,17 +33,24 @@ export function InvoicesTable() {
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/invoices`)
         if (!response.ok) throw new Error('Failed to fetch invoices')
         const data = await response.json()
-        setInvoices(data)
+        if (Array.isArray(data)) {
+          setInvoices(data as Invoice[])
+        } else if (data && Array.isArray(data.items)) {
+          const mapped = data.items.map((i: any) => ({
+            id: i.invoice_number ?? i.id ?? '',
+            vendor: i.vendor ?? i.vendor_name ?? i.vendor?.name ?? '',
+            date: (i.issue_date ? new Date(i.issue_date) : new Date()).toISOString().slice(0,10),
+            amount: typeof i.amount === 'number' ? i.amount : Number(i.amount ?? 0),
+            status: i.status ?? 'Pending',
+          }))
+          setInvoices(mapped)
+        } else {
+          throw new Error('Unexpected invoices response shape')
+        }
       } catch (error) {
         console.error('Error fetching invoices:', error)
         // Fallback to mock data if fetch fails
-        setInvoices([
-          { id: "INV-001", vendor: "Acme Corp", date: "2024-01-15", amount: 2500, status: "Paid" },
-          { id: "INV-002", vendor: "Tech Solutions", date: "2024-01-14", amount: 1800, status: "Pending" },
-          { id: "INV-003", vendor: "Global Supplies", date: "2024-01-13", amount: 950, status: "Paid" },
-          { id: "INV-004", vendor: "Office Goods", date: "2024-01-12", amount: 3200, status: "Overdue" },
-          { id: "INV-005", vendor: "Cloud Services", date: "2024-01-11", amount: 5000, status: "Paid" },
-        ])
+        setInvoices(getInvoicesForTable())
       } finally {
         setLoading(false)
       }
@@ -96,6 +104,8 @@ export function InvoicesTable() {
         return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
       case "Pending":
         return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
+      case "Paid":
+        return "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
       case "Overdue":
         return "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
       default:
@@ -103,87 +113,90 @@ export function InvoicesTable() {
     }
   }
 
+  if (loading) {
+    return <div>Loading invoices...</div>
+  }
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Invoices</CardTitle>
+        <CardTitle>Invoices</CardTitle>
+        <div className="flex gap-4">
+          <Input
+            placeholder="Search invoices..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="max-w-sm"
+          />
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Filter by status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Status</SelectItem>
+              <SelectItem value="Paid">Paid</SelectItem>
+              <SelectItem value="Pending">Pending</SelectItem>
+              <SelectItem value="Overdue">Overdue</SelectItem>
+              <SelectItem value="Processed">Processed</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </CardHeader>
       <CardContent>
-        <div className="space-y-4">
-          <div className="flex gap-4">
-            <Input
-              placeholder="Search by vendor or invoice number..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="flex-1"
-            />
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Status</SelectItem>
-                <SelectItem value="Processed">Processed</SelectItem>
-                <SelectItem value="Pending">Pending</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="border rounded-lg overflow-hidden">
-            <Table>
-              <TableHeader>
-                <TableRow className="bg-muted">
-                  <TableHead>
-                    <Button variant="ghost" size="sm" className="gap-2" onClick={() => toggleSort("vendor")}>
-                      Vendor
-                      <ArrowUpDown className="w-4 h-4" />
-                    </Button>
-                  </TableHead>
-                  <TableHead>
-                    <Button variant="ghost" size="sm" className="gap-2" onClick={() => toggleSort("date")}>
-                      Date
-                      <ArrowUpDown className="w-4 h-4" />
-                    </Button>
-                  </TableHead>
-                  <TableHead>Invoice Number</TableHead>
-                  <TableHead>
-                    <Button variant="ghost" size="sm" className="gap-2" onClick={() => toggleSort("amount")}>
-                      Amount
-                      <ArrowUpDown className="w-4 h-4" />
-                    </Button>
-                  </TableHead>
-                  <TableHead>
-                    <Button variant="ghost" size="sm" className="gap-2" onClick={() => toggleSort("status")}>
-                      Status
-                      <ArrowUpDown className="w-4 h-4" />
-                    </Button>
-                  </TableHead>
+        <div className="border rounded-lg overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-muted">
+                <TableHead>
+                  <Button variant="ghost" size="sm" className="gap-2" onClick={() => toggleSort("vendor")}>
+                    Vendor
+                    <ArrowUpDown className="w-4 h-4" />
+                  </Button>
+                </TableHead>
+                <TableHead>
+                  <Button variant="ghost" size="sm" className="gap-2" onClick={() => toggleSort("date")}>
+                    Date
+                    <ArrowUpDown className="w-4 h-4" />
+                  </Button>
+                </TableHead>
+                <TableHead>Invoice Number</TableHead>
+                <TableHead>
+                  <Button variant="ghost" size="sm" className="gap-2" onClick={() => toggleSort("amount")}>
+                    Amount
+                    <ArrowUpDown className="w-4 h-4" />
+                  </Button>
+                </TableHead>
+                <TableHead>
+                  <Button variant="ghost" size="sm" className="gap-2" onClick={() => toggleSort("status")}>
+                    Status
+                    <ArrowUpDown className="w-4 h-4" />
+                  </Button>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filteredAndSortedInvoices.map((invoice) => (
+                <TableRow key={invoice.id}>
+                  <TableCell className="font-medium">{invoice.vendor}</TableCell>
+                  <TableCell>{invoice.date}</TableCell>
+                  <TableCell>{invoice.id}</TableCell>
+                  <TableCell>${invoice.amount.toLocaleString()}</TableCell>
+                  <TableCell>
+                    <span
+                      className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${getStatusBadgeColor(invoice.status)}`}
+                    >
+                      {invoice.status}
+                    </span>
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredAndSortedInvoices.map((invoice) => (
-                  <TableRow key={invoice.id}>
-                    <TableCell className="font-medium">{invoice.vendor}</TableCell>
-                    <TableCell>{invoice.date}</TableCell>
-                    <TableCell>{invoice.id}</TableCell>
-                    <TableCell>${invoice.amount.toLocaleString()}</TableCell>
-                    <TableCell>
-                      <span
-                        className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${getStatusBadgeColor(invoice.status)}`}
-                      >
-                        {invoice.status}
-                      </span>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-
-          {filteredAndSortedInvoices.length === 0 && (
-            <div className="text-center py-8 text-muted-foreground">No invoices found matching your criteria</div>
-          )}
+              ))}
+            </TableBody>
+          </Table>
         </div>
+
+        {filteredAndSortedInvoices.length === 0 && (
+          <div className="text-center py-8 text-muted-foreground">No invoices found matching your criteria</div>
+        )}
       </CardContent>
     </Card>
   )
