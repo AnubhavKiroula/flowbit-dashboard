@@ -3,7 +3,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 from schemas import AskRequest, AskResponse
-from db import db
+from db import db, dsn_info
 from groq_client import generate_sql
 import re
 
@@ -25,6 +25,12 @@ FORBIDDEN = re.compile(r"\b(insert|update|delete|drop|alter|create|grant|revoke|
 @app.get("/health")
 def health():
     return {"ok": True}
+
+@app.get("/diag")
+def diag():
+    # Minimal, non-sensitive diagnostics to confirm IPv4 hostaddr usage
+    info = dsn_info()
+    return {"ok": True, "db": info}
 
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest):
