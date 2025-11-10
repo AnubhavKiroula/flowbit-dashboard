@@ -5,6 +5,12 @@ from psycopg.rows import dict_row
 
 import socket
 from urllib.parse import urlsplit, urlencode, parse_qs, urlunsplit
+import json
+
+try:
+    import requests  # for DNS over HTTPS fallback
+except Exception:
+    requests = None
 
 RAW_DB_URL = os.getenv("DATABASE_URL")
 
@@ -39,6 +45,39 @@ if RAW_DB_URL:
                         break
             except Exception:
                 ipv4 = None
+
+            # Fallback: try DNS-over-HTTPS A record if IPv4 not found via getaddrinfo
+            if not ipv4 and requests is not None:
+                try:
+                    r = requests.get(
+                        "https://dns.google/resolve",
+                        params={"name": host, "type": "A"},
+                        timeout=3,
+                    )
+                    js = r.json()
+                    for ans in js.get("Answer", []) or []:
+                        data = ans.get("data")
+                        if data and "." in data:
+                            ipv4 = data
+                            break
+                except Exception:
+                    pass
+                if not ipv4:
+                    try:
+                        r = requests.get(
+                            "https://cloudflare-dns.com/dns-query",
+                            params={"name": host, "type": "A"},
+                            headers={"accept": "application/dns-json"},
+                            timeout=3,
+                        )
+                        js = r.json()
+                        for ans in js.get("Answer", []) or []:
+                            data = ans.get("data")
+                            if data and "." in data:
+                                ipv4 = data
+                                break
+                    except Exception:
+                        pass
 
             # Build keyword DSN; keep host for SNI/cert, add hostaddr to force IPv4
             parts = [
